@@ -1,0 +1,104 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Written on the Wall II (WOWII) Conjecture #157"
+  description: >-
+    Complete, unconditional Lean 4 proof of Written on the Wall II (WOWII) Conjecture #157 from the Graffiti.pc collection: for every nonempty finite connected simple graph G, L_s(G) >= f_1(G) + sqrt(2 * max_{v center} |E(R(v))|), where L_s(G) is the maximum number of leaves of a spanning tree, f_1(G) is the number of pendant (degree-1) vertices, and R(v) is the set of vertices at distance rad(G) from v. Proved via a BFS shortest-path spanning tree rooted at a maximizing center using only standard axioms [propext, Classical.choice, Quot.sound].
+  authors:
+    - "Xiqiu Yan"
+    - "Youming Liu"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Youming Liu"
+    - "Xiqiu Yan"
+
+classification:
+  arxiv:
+    - "math.CO"
+  msc2020:
+    - "05C05"
+    - "05C12"
+    - "05C35"
+
+sources:
+  - title: "Written on the Wall II (WOWII) Conjecture #157 (Graffiti.pc)"
+    contributors:
+      - name: "Ermelinda DeLaViña"
+        role: "Problem curator / Graffiti.pc maintainer"
+    type: "problem list"
+    location: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/WrittenOnTheWallII/GraphConjecture157.lean"
+    relationship: "background"
+    note: >-
+      Formal statement tracked in google-deepmind/formal-conjectures
+      (WrittenOnTheWallII.GraphConjecture157.conjecture157). The UHD WOWII register lists a pending unreviewed text
+      submission dated 2026-11-25; this repository provides an independent,
+      unconditional Lean 4 formalization.
+    author_endorsement: "not-contacted"
+
+status:
+  scope: >-
+    Proves WOWII Conjecture #157 unconditionally for all nonempty finite connected simple graphs (including |V| = 1 and |V| = 2), matching WrittenOnTheWallII.GraphConjecture157.conjecture157 verbatim. No hypotheses are omitted or weakened, and no external oracles or native_decide calls are used.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - "WOWII157.Palomar.conjecture157"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Gemini"
+        - "DeepSeek"
+      framework: "DeepSeek Harness / KPM"
+      tool_setup: "AI-assisted proof construction and Lean 4.37.0 + Mathlib formalization."
+      cost:
+        wall_time: "single session"
+        spend_usd: "not tracked"
+        hardware: "cloud Linux CPU build node (Vast.ai)"
+      prompting_notes: "Human-directed problem selection, statement alignment check, and Lean 4 verification."
+    - method: "manual"
+      models: []
+      framework: "n/a"
+      tool_setup: "Human mathematical verification and formal-conjectures statement audit."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "0"
+        hardware: "local workstation"
+      prompting_notes: "n/a"
+  spend_usd: "not tracked"
+  notes: >-
+    Compiles cleanly in Lean 4.37.0 + Mathlib with 0 warnings and 0 sorry, and
+    passes lake comparator against Challenge.lean under Lean default, nanoda,
+    and con-ron (13182 declarations verified) using only standard
+    axioms [propext, Classical.choice, Quot.sound].
+
+fidelity:
+  divergences: >-
+    None: WOWII157.Palomar.conjecture157 matches google-deepmind/formal-conjectures
+    WrittenOnTheWallII.GraphConjecture157.conjecture157 verbatim.
+
+review:
+  status: "author-verified"
+  reviewers:
+    - "Xiqiu Yan"
+    - "Youming Liu"
+  notes: >-
+    Verified all Lean modules for 0 sorry, 0 custom axioms, 0 native_decide,
+    module-header compliance, and full statement/proof agreement via lake
+    comparator (Lean default, nanoda, and con-ron: accepted).
+
+alignment:
+  namespace: "WOWII157.Palomar"
+  statements:
+    - source: "WrittenOnTheWallII.GraphConjecture157.conjecture157"
+      lean: "WOWII157.Palomar.conjecture157"
+      module: "Challenge"
+      status: "proved"
+      note: "Unconditional proof matching google-deepmind/formal-conjectures verbatim."
+
+acknowledgements: "Lean 4, Mathlib, and the google-deepmind/formal-conjectures repository."
