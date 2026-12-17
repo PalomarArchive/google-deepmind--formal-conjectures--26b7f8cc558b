@@ -1,0 +1,145 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Written on the Wall II (WOWII) Conjecture #190"
+  description: >-
+    Complete, unconditional Lean 4 proof of Written on the Wall II (WOWII)
+    Conjecture #190 from the Graffiti.pc collection: every connected finite
+    simple graph G satisfying (L_s(G) + 1) / 2 <= sigma(G) is traceable
+    (contains a Hamiltonian path), where L_s(G) is the maximum number of leaves
+    over all spanning trees of G and sigma(G) is the second smallest vertex
+    degree (0 when |V(G)| <= 1). Verified unconditionally across all cases
+    (sigma <= 2, sigma = 3, sigma = 4, and sigma >= 5) using only standard Lean
+    axioms [propext, Classical.choice, Quot.sound] with zero sorry and zero
+    native_decide.
+  authors:
+    - "Xiqiu Yan"
+    - "Youming Liu"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Youming Liu"
+    - "Xiqiu Yan"
+
+classification:
+  arxiv:
+    - "math.CO"
+  msc2020:
+    - "05C45"
+    - "05C07"
+    - "05C05"
+    - "05C38"
+
+sources:
+  - title: "Unconditional Lean 4 Formalization of Written on the Wall II Conjecture #190"
+    authors:
+      - "Xiqiu Yan"
+      - "Youming Liu"
+    id: "https://doi.org/10.5281/zenodo.25337507"
+    type: "original-proof"
+    location: "https://doi.org/10.5281/zenodo.25337507"
+    relationship: "other"
+    note: >-
+      Preprint v2 and complete machine-checked Lean 4 archive (Concept DOI
+      10.5281/zenodo.25140111). Supersedes v1 (DOI 10.5281/zenodo.25140112),
+      replacing all external computational scripts and an earlier erroneous
+      toughness lemma with pure machine-checked Lean 4 proofs.
+    license: "Apache-2.0"
+  - title: "Written on the Wall II (WOWII) Conjecture #190 (Graffiti.pc)"
+    contributors:
+      - name: "Ermelinda DeLaViña"
+        role: "Problem curator / Graffiti.pc maintainer"
+    type: "problem list"
+    location: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/WrittenOnTheWallII/GraphConjecture190.lean"
+    relationship: "background"
+    note: >-
+      Formal statement tracked in google-deepmind/formal-conjectures
+      (WrittenOnTheWallII.GraphConjecture190.conjecture190), solved via PR #10726.
+    author_endorsement: "not-contacted"
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/pull/10726"
+    relationship: "other"
+    note: >-
+      Upstream formal-conjectures pull request updating
+      WrittenOnTheWallII/GraphConjecture190.lean from research open to
+      research solved.
+
+status:
+  scope: >-
+    Proves WOWII Conjecture #190 unconditionally for all connected finite simple
+    graphs, both for all vertex cardinalities including |V| = 1
+    (WOWII190.Palomar.wowii_190_all_connected) and under [Nontrivial V]
+    matching google-deepmind/formal-conjectures verbatim
+    (WOWII190.Palomar.conjecture190_uncond). No hypotheses are omitted or
+    weakened, and no external oracles or native_decide calls are used.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - "WOWII190.Palomar.wowii_190_all_connected"
+    - "WOWII190.Palomar.conjecture190_uncond"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Claude"
+        - "DeepSeek"
+        - "Gemini"
+      framework: "DeepSeek Harness / KPM"
+      tool_setup: "AI-assisted Lean 4 formalization and case-splitting verification in Lean 4 + Mathlib."
+      cost:
+        wall_time: "multi-round iterative development"
+        spend_usd: "not tracked"
+        hardware: "cloud Linux workstation + Vast.ai multi-core CPU build nodes"
+      prompting_notes: "Human-directed theorem decomposition, adversarial audit, and iterative Lean 4 proof construction."
+    - method: "manual"
+      models: []
+      framework: "n/a"
+      tool_setup: "Human mathematical problem selection, adversarial case review, and Lean statement verification."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "0"
+        hardware: "local workstation"
+      prompting_notes: "n/a"
+  spend_usd: "not tracked"
+  notes: >-
+    Every theorem in WOWII190 compiles cleanly in Lean 4.37.0 + Mathlib and
+    passes lake comparator against Challenge.lean with only standard axioms
+    [propext, Classical.choice, Quot.sound].
+
+fidelity:
+  divergences: >-
+    None for the target conjecture: WOWII190.Palomar.conjecture190_uncond
+    matches google-deepmind/formal-conjectures
+    WrittenOnTheWallII.GraphConjecture190.conjecture190 verbatim, and
+    WOWII190.Palomar.wowii_190_all_connected additionally covers |V| = 1.
+
+review:
+  status: "author-verified"
+  reviewers:
+    - "Xiqiu Yan"
+    - "Youming Liu"
+  notes: >-
+    Verified transitive closure of 365 modules for 0 sorry, 0 custom axioms,
+    0 native_decide, and full statement/proof agreement via lake comparator.
+
+alignment:
+  namespace: "WOWII190.Palomar"
+  statements:
+    - source: "WOWII Conjecture #190 (all connected finite simple graphs)"
+      lean: "WOWII190.Palomar.wowii_190_all_connected"
+      module: "Challenge"
+      status: "proved"
+      note: "Unconditional proof for all connected finite simple graphs including |V| = 1."
+    - source: "WrittenOnTheWallII.GraphConjecture190.conjecture190"
+      lean: "WOWII190.Palomar.conjecture190_uncond"
+      module: "Challenge"
+      status: "proved"
+      note: "Unconditional proof for all nontrivial connected finite simple graphs, matching formal-conjectures verbatim."
+
+acknowledgements: "Lean 4, Mathlib, and the google-deepmind/formal-conjectures repository."
