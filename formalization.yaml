@@ -28,7 +28,7 @@ sources:
         role: "Problem curator / Graffiti.pc maintainer"
     type: "problem list"
     location: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/WrittenOnTheWallII/GraphConjecture157.lean"
-    relationship: "background"
+    relationship: "independently-proves"
     note: >-
       Formal statement tracked in google-deepmind/formal-conjectures
       (WrittenOnTheWallII.GraphConjecture157.conjecture157). The UHD WOWII register lists a pending unreviewed text
