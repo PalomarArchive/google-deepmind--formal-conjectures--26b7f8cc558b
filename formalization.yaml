@@ -22,23 +22,39 @@ classification:
     - "05C35"
 
 sources:
-  - title: "Written on the Wall II (WOWII) Conjecture #157 (Graffiti.pc)"
+  - title: "Written on the Wall II — Conjectures of Graffiti.pc"
     contributors:
       - name: "Ermelinda DeLaViña"
         role: "Problem curator / Graffiti.pc maintainer"
+    id: "https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html"
     type: "problem list"
-    location: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/WrittenOnTheWallII/GraphConjecture157.lean"
+    location: "Conjecture #157"
     relationship: "independently-proves"
     note: >-
-      Formal statement tracked in google-deepmind/formal-conjectures
-      (WrittenOnTheWallII.GraphConjecture157.conjecture157). The UHD WOWII register lists a pending unreviewed text
-      submission dated 2026-11-25; this repository provides an independent,
-      unconditional Lean 4 formalization.
+      Original Graffiti.pc problem listing maintained at the University of Houston-Downtown
+      (Written on the Wall II, Conjecture #157). The UHD WOWII register notes a pending
+      unreviewed text submission dated 2026-11-25, but does not publish or link that text
+      manuscript, so its contents and proof strategy cannot be independently inspected or
+      compared; this repository provides an independent, self-contained, unconditional Lean 4
+      formalization.
     author_endorsement: "not-contacted"
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/WrittenOnTheWallII/GraphConjecture157.lean"
+    relationship: "other"
+    note: >-
+      Upstream formal-statement-only entry (WrittenOnTheWallII.GraphConjecture157.conjecture157,
+      left with sorry) in google-deepmind/formal-conjectures. Challenge.lean reproduces this
+      statement verbatim (retaining its deliberate sorry placeholder) solely as the comparison
+      target for lake comparator; this repository supplies the complete proof independently in
+      WOWII157/Proof.lean and Solution.lean.
 
 status:
   scope: >-
-    Proves WOWII Conjecture #157 unconditionally for all nonempty finite connected simple graphs (including |V| = 1 and |V| = 2), matching WrittenOnTheWallII.GraphConjecture157.conjecture157 verbatim. No hypotheses are omitted or weakened, and no external oracles or native_decide calls are used.
+    Proves WOWII Conjecture #157 unconditionally for all nonempty finite connected simple graphs
+    (including |V| = 1 and |V| = 2), matching WrittenOnTheWallII.GraphConjecture157.conjecture157
+    verbatim. No hypotheses are omitted or weakened, and no external oracles or native_decide
+    calls are used.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -46,7 +62,14 @@ status:
     - "Classical.choice"
     - "Quot.sound"
   main_results:
-    - "WOWII157.Palomar.conjecture157"
+    - declaration: "WOWII157.Palomar.conjecture157"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator-wowii157.json"
 
 automation:
   methods:
@@ -72,15 +95,16 @@ automation:
       prompting_notes: "n/a"
   spend_usd: "not tracked"
   notes: >-
-    Compiles cleanly in Lean 4.37.0 + Mathlib with 0 warnings and 0 sorry, and
-    passes lake comparator against Challenge.lean under Lean default, nanoda,
-    and con-ron (13182 declarations verified) using only standard
-    axioms [propext, Classical.choice, Quot.sound].
+    The Solution proof (WOWII157/Proof.lean, WOWII157.lean, Solution.lean) compiles cleanly in
+    Lean 4.37.0 + Mathlib with 0 warnings and 0 sorry, and passes lake comparator against the
+    Challenge.lean statement placeholder under Lean default, nanoda, and con-ron (13182
+    declarations verified) using only standard axioms [propext, Classical.choice, Quot.sound].
 
 fidelity:
   divergences: >-
-    None: WOWII157.Palomar.conjecture157 matches google-deepmind/formal-conjectures
-    WrittenOnTheWallII.GraphConjecture157.conjecture157 verbatim.
+    None: WOWII157.Palomar.conjecture157 in Challenge.lean and Solution.lean matches the
+    upstream statement WrittenOnTheWallII.GraphConjecture157.conjecture157 in
+    google-deepmind/formal-conjectures verbatim.
 
 review:
   status: "author-verified"
@@ -88,17 +112,19 @@ review:
     - "Xiqiu Yan"
     - "Youming Liu"
   notes: >-
-    Verified all Lean modules for 0 sorry, 0 custom axioms, 0 native_decide,
-    module-header compliance, and full statement/proof agreement via lake
-    comparator (Lean default, nanoda, and con-ron: accepted).
+    Verified that the checked Solution proof modules (WOWII157/Proof.lean, WOWII157.lean, and
+    Solution.lean) contain 0 sorry, 0 custom axioms, and 0 native_decide calls, and comply with
+    Lean module-header requirements. Challenge.lean intentionally retains a single sorry
+    placeholder on WOWII157.Palomar.conjecture157 solely as the Challenge statement compared
+    against Solution.lean by lake comparator (Lean default, nanoda, and con-ron: accepted).
 
 alignment:
   namespace: "WOWII157.Palomar"
   statements:
-    - source: "WrittenOnTheWallII.GraphConjecture157.conjecture157"
+    - source: "Written on the Wall II (Graffiti.pc), Conjecture #157 (upstream Lean statement: WrittenOnTheWallII.GraphConjecture157.conjecture157)"
       lean: "WOWII157.Palomar.conjecture157"
       module: "Challenge"
       status: "proved"
-      note: "Unconditional proof matching google-deepmind/formal-conjectures verbatim."
+      note: "Unconditional proof in Solution.lean / WOWII157/Proof.lean verified against the Challenge.lean placeholder via lake comparator."
 
-acknowledgements: "Lean 4, Mathlib, and the google-deepmind/formal-conjectures repository."
+acknowledgements: "Lean 4, Mathlib, the University of Houston-Downtown Written on the Wall II list, and the google-deepmind/formal-conjectures repository."
