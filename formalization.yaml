@@ -108,9 +108,13 @@ automation:
       prompting_notes: "n/a"
   spend_usd: "not tracked"
   notes: >-
-    Every theorem in WOWII190 compiles cleanly in Lean 4.37.0 + Mathlib and
-    passes lake comparator against Challenge.lean with only standard axioms
-    [propext, Classical.choice, Quot.sound].
+    The full WOWII190 development (365 modules) builds cleanly in Lean 4.37.0 +
+    Mathlib via lake build with zero sorry, zero custom axioms, and zero
+    native_decide. Separately, comparator.json selects the two declarations
+    WOWII190.Palomar.wowii_190_all_connected and
+    WOWII190.Palomar.conjecture190_uncond for comparison against Challenge.lean
+    via lake comparator (and scripts/verify-comparator.sh), using only standard
+    axioms [propext, Classical.choice, Quot.sound].
 
 fidelity:
   divergences: >-
@@ -125,8 +129,12 @@ review:
     - "Xiqiu Yan"
     - "Youming Liu"
   notes: >-
-    Verified transitive closure of 365 modules for 0 sorry, 0 custom axioms,
-    0 native_decide, and full statement/proof agreement via lake comparator.
+    Audited the build and transitive proof-dependency closure of the 365-module
+    WOWII190 development for 0 sorry, 0 custom axioms, and 0 native_decide.
+    Separately verified statement and proof agreement against Challenge.lean via
+    lake comparator (and scripts/verify-comparator.sh) specifically for the two
+    selected declarations WOWII190.Palomar.wowii_190_all_connected and
+    WOWII190.Palomar.conjecture190_uncond.
 
 alignment:
   namespace: "WOWII190.Palomar"
