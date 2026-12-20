@@ -4,14 +4,16 @@ version: "v0.4"
 project:
   name: "Written on the Wall II (WOWII) Conjecture #157"
   description: >-
-    Complete, unconditional Lean 4 proof of Written on the Wall II (WOWII) Conjecture #157 from the Graffiti.pc collection: for every nonempty finite connected simple graph G, L_s(G) >= f_1(G) + sqrt(2 * max_{v center} |E(R(v))|), where L_s(G) is the maximum number of leaves of a spanning tree, f_1(G) is the number of pendant (degree-1) vertices, and R(v) is the set of vertices at distance rad(G) from v. Proved via a BFS shortest-path spanning tree rooted at a maximizing center using only standard axioms [propext, Classical.choice, Quot.sound].
+    Complete, unconditional Lean 4 proof of Written on the Wall II (WOWII) Conjecture #157 from the Graffiti.pc collection: for every nonempty finite connected simple graph G, L_s(G) >= f_1(G) + sqrt(2 * max_{v center} |E(R(v))|), where L_s(G) is the maximum number of leaves of a spanning tree, f_1(G) is the number of pendant (degree-1) vertices, and R(v) is the set of vertices at distance rad(G) from v. Proved via a BFS shortest-path spanning tree rooted at a maximizing center using only standard axioms [propext, Classical.choice, Quot.sound]. Authors: Isabella Yin (Tsinghua International School), Amelia Geng (Lower Canada College), and Youming Liu.
   authors:
-    - "Xiqiu Yan"
+    - "Isabella Yin"
+    - "Amelia Geng"
     - "Youming Liu"
   license: "Apache-2.0"
   responsible_maintainers:
     - "Youming Liu"
-    - "Xiqiu Yan"
+    - "Isabella Yin"
+    - "Amelia Geng"
 
 classification:
   arxiv:
@@ -109,7 +111,8 @@ fidelity:
 review:
   status: "author-verified"
   reviewers:
-    - "Xiqiu Yan"
+    - "Isabella Yin"
+    - "Amelia Geng"
     - "Youming Liu"
   notes: >-
     Verified that the checked Solution proof modules (WOWII157/Proof.lean, WOWII157.lean, and
